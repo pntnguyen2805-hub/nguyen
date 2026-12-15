@@ -1,0 +1,38 @@
+name: Build Windows EXE (GiaoVien & HocSinh)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+
+    steps:
+      - name: Tải mã nguồn từ repo
+        uses: actions/checkout@v4
+
+      - name: Cài đặt Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cài đặt PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller
+
+      - name: Đóng gói file .exe Giáo Viên và Học Sinh
+        run: |
+          pyinstaller --noconsole --onefile --name "QuanLyPhongMay_GiaoVien" teacher_app.py
+          pyinstaller --noconsole --onefile --name "QuanLyPhongMay_HocSinh" student_app.py
+
+      - name: Xuất bộ cài đặt EXE để tải về
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bo_Phan_Mem_Phong_May_EXE
+          path: |
+            dist/QuanLyPhongMay_GiaoVien.exe
+            dist/QuanLyPhongMay_HocSinh.exe
+            config.json
