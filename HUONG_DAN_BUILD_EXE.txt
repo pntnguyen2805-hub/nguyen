@@ -1,0 +1,21 @@
+# HƯỚNG DẪN TỰ ĐỘNG XUẤT FILE .EXE BẰNG GITHUB ACTIONS
+
+## Bước 1: Tạo kho chứa (Repository) trên GitHub
+1. Truy cập https://github.com/new
+2. Đặt tên repo (ví dụ: `QuanLyPhongMay`), chọn **Public** hoặc **Private**, bấm **Create repository**.
+
+## Bước 2: Tải toàn bộ file trong gói ZIP này lên GitHub
+1. Giải nén file ZIP này ra một thư mục trên máy tính.
+2. Trên trang repo GitHub vừa tạo, bấm **uploading an existing file**.
+3. Kéo thả toàn bộ các file (bao gồm cả thư mục `.github`, `teacher_app.py`, `student_app.py`, `config.json`) vào khung tải lên -> bấm **Commit changes**.
+
+## Bước 3: Tải 2 file .EXE đã đóng gói sẵn
+1. Chuyển sang thẻ **Actions** ở thanh menu trên cùng của repo GitHub.
+2. Chọn dòng chạy mới nhất -> chờ khoảng 1–2 phút đến khi hiện dấu tích xanh ✔.
+3. Kéo xuống mục **Artifacts** ở cuối trang, bấm vào **Bo_Phan_Mem_Phong_May_EXE** để tải file ZIP chứa:
+   - `QuanLyPhongMay_GiaoVien.exe` (Chạy trên máy thầy/cô)
+   - `QuanLyPhongMay_HocSinh.exe` (Chép vào máy học sinh cùng file `config.json`)
+
+## Lưu ý cấu hình máy học sinh:
+- Mở file `config.json` bằng Notepad, sửa `"teacher_ip"` thành IP máy giáo viên (mặc định đang đặt sẵn `192.168.1.8`) và `"pc_name"` từ `"PC01"` đến `"PC45"`.
+- Nếu máy học sinh dùng Deep Freeze, đặt thư mục chứa `QuanLyPhongMay_HocSinh.exe` ở ổ không đóng băng (ví dụ ổ `D:`) và tạo Shortcut vào thư mục Startup (`shell:startup`) để tự chạy khi khởi động.
